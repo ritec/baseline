@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Baseline" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Baseline">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-gray-50">
+    <% if current_user %>
+      <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between h-16">
+            <div class="flex">
+              <div class="flex-shrink-0 flex items-center">
+                <%= link_to root_path, class: "text-2xl font-bold text-blue-600" do %>
+                  Baseline
+                <% end %>
+              </div>
+              <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                <%= link_to "Dashboard", dashboard_path, class: "inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900" %>
+                <%= link_to "Organizations", organizations_path, class: "inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-500 hover:text-gray-900" %>
+              </div>
+            </div>
+            <div class="flex items-center space-x-4">
+              <% if current_user.unread_notifications_count > 0 %>
+                <%= link_to notifications_path, class: "relative p-2 text-gray-500 hover:text-gray-900" do %>
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                  </svg>
+                  <span class="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
+                <% end %>
+              <% end %>
+
+              <% if current_user.admin? %>
+                <%= link_to "Admin", admin_root_path, class: "text-sm font-medium text-gray-700 hover:text-gray-900" %>
+              <% end %>
+
+              <div class="relative">
+                <span class="text-sm font-medium text-gray-700"><%= current_user.email_address %></span>
+              </div>
+
+              <%= button_to "Sign Out", session_path, method: :delete, class: "text-sm font-medium text-gray-700 hover:text-gray-900" %>
+            </div>
+          </div>
+        </div>
+      </nav>
+    <% end %>
+
+    <% if notice.present? %>
+      <div class="max-w-7xl mx-auto mt-4 px-4 sm:px-6 lg:px-8">
+        <div class="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded relative" role="alert">
+          <span class="block sm:inline"><%= notice %></span>
+        </div>
+      </div>
+    <% end %>
+
+    <% if alert.present? %>
+      <div class="max-w-7xl mx-auto mt-4 px-4 sm:px-6 lg:px-8">
+        <div class="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded relative" role="alert">
+          <span class="block sm:inline"><%= alert %></span>
+        </div>
+      </div>
+    <% end %>
+
+    <main class="<%= 'min-h-screen' unless current_user %>">
+      <%= yield %>
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-12">
+      <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+        <p class="text-center text-sm text-gray-500">
+          &copy; <%= Time.current.year %> Baseline. Built with Rails 8.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

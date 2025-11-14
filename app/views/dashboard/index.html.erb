@@ -1,0 +1,119 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Dashboard</h1>
+    <p class="mt-2 text-gray-600">Welcome back, <%= current_user.email_address %></p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <!-- Organizations Card -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-lg font-semibold text-gray-900">Organizations</h3>
+        <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+        </svg>
+      </div>
+      <p class="text-3xl font-bold text-gray-900"><%= @organizations.count %></p>
+      <%= link_to "Manage", organizations_path, class: "text-sm text-blue-600 hover:text-blue-800 mt-2 inline-block" %>
+    </div>
+
+    <!-- Notifications Card -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-lg font-semibold text-gray-900">Notifications</h3>
+        <svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+        </svg>
+      </div>
+      <p class="text-3xl font-bold text-gray-900"><%= @unread_count %></p>
+      <%= link_to "View All", notifications_path, class: "text-sm text-blue-600 hover:text-blue-800 mt-2 inline-block" %>
+    </div>
+
+    <!-- Quick Actions Card -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-lg font-semibold text-gray-900">Quick Actions</h3>
+        <svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+        </svg>
+      </div>
+      <div class="space-y-2 mt-4">
+        <%= link_to "New Organization", new_organization_path, class: "block text-sm text-blue-600 hover:text-blue-800" %>
+        <% if current_user.admin? %>
+          <%= link_to "Admin Panel", admin_root_path, class: "block text-sm text-blue-600 hover:text-blue-800" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Organizations List -->
+  <div class="bg-white rounded-lg shadow">
+    <div class="px-6 py-4 border-b border-gray-200">
+      <h2 class="text-xl font-semibold text-gray-900">Your Organizations</h2>
+    </div>
+    <div class="p-6">
+      <% if @organizations.any? %>
+        <div class="space-y-4">
+          <% @organizations.each do |organization| %>
+            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
+              <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                  <%= organization.name[0].upcase %>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-gray-900"><%= organization.name %></h3>
+                  <p class="text-sm text-gray-600">
+                    <%= organization.users.count %> members
+                    <% if organization.subscribed? %>
+                      • <%= organization.current_plan.name %> plan
+                    <% end %>
+                  </p>
+                </div>
+              </div>
+              <%= link_to "View", organization_path(organization), class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition" %>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="text-center py-8">
+          <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+          </svg>
+          <h3 class="mt-2 text-sm font-medium text-gray-900">No organizations</h3>
+          <p class="mt-1 text-sm text-gray-500">Get started by creating a new organization.</p>
+          <div class="mt-6">
+            <%= link_to "Create Organization", new_organization_path, class: "inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Recent Notifications -->
+  <% if @recent_notifications.any? %>
+    <div class="mt-8 bg-white rounded-lg shadow">
+      <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+        <h2 class="text-xl font-semibold text-gray-900">Recent Notifications</h2>
+        <%= link_to "View All", notifications_path, class: "text-sm text-blue-600 hover:text-blue-800" %>
+      </div>
+      <div class="divide-y divide-gray-200">
+        <% @recent_notifications.each do |notification| %>
+          <div class="p-4 hover:bg-gray-50 transition <%= 'bg-blue-50' unless notification.read? %>">
+            <div class="flex items-start">
+              <div class="flex-1">
+                <h4 class="font-medium text-gray-900"><%= notification.title %></h4>
+                <% if notification.body.present? %>
+                  <p class="mt-1 text-sm text-gray-600"><%= notification.body %></p>
+                <% end %>
+                <p class="mt-1 text-xs text-gray-500"><%= time_ago_in_words(notification.created_at) %> ago</p>
+              </div>
+              <% unless notification.read? %>
+                <span class="ml-2 inline-block w-2 h-2 bg-blue-600 rounded-full"></span>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>
