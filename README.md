@@ -298,3 +298,7 @@ iOS 16.4 or later is supported. A native App Store build would wrap the same Rai
 Hotwire Native, which needs a Mac with Xcode and an Apple Developer account ($99/year)
 for TestFlight or the App Store. A free Apple ID can install it on your own phone from
 Xcode, but that build stops opening after 7 days.
+
+## Bot protection
+
+There's no public sign-up yet. Sign-in and password reset are rate limited per IP address (10 tries every 3 minutes) with Rails' built-in `rate_limit`, which the Rails authentication generator adds. When you add sign-up, give it a rate limit, a hidden honeypot field and Cloudflare Turnstile, the same way the other projects do.
