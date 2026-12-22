@@ -1,19 +1,12 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
   user: one
-  notifiable: one
-  notifiable_type: Notifiable
-  title: MyString
-  body: MyText
-  read_at: 2025-11-14 21:23:16
-  action_url: MyString
+  notifiable: one (Organization)
+  title: Welcome
+  body: Welcome to Acme
 
 two:
   user: two
-  notifiable: two
-  notifiable_type: Notifiable
-  title: MyString
-  body: MyText
-  read_at: 2025-11-14 21:23:16
-  action_url: MyString
+  notifiable: two (Organization)
+  title: Invite
+  body: You joined Globex
+  read_at: 2026-01-01 00:00:00

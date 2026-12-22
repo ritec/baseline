@@ -8,8 +8,8 @@ class Plan < ApplicationRecord
   validates :interval, presence: true, inclusion: { in: INTERVALS }
 
   scope :active, -> { where(active: true) }
-  scope :monthly, -> { where(interval: 'month') }
-  scope :yearly, -> { where(interval: 'year') }
+  scope :monthly, -> { where(interval: "month") }
+  scope :yearly, -> { where(interval: "year") }
 
   # Get price in dollars
   def price

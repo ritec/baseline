@@ -9,24 +9,24 @@ class OrganizationMembership < ApplicationRecord
   validates :status, presence: true, inclusion: { in: STATUSES }
   validates :user_id, uniqueness: { scope: :organization_id }
 
-  scope :active, -> { where(status: 'active') }
-  scope :owners, -> { where(role: 'owner') }
-  scope :admins, -> { where(role: 'admin') }
-  scope :members, -> { where(role: 'member') }
+  scope :active, -> { where(status: "active") }
+  scope :owners, -> { where(role: "owner") }
+  scope :admins, -> { where(role: "admin") }
+  scope :members, -> { where(role: "member") }
 
   def owner?
-    role == 'owner'
+    role == "owner"
   end
 
   def admin?
-    role == 'admin'
+    role == "admin"
   end
 
   def member?
-    role == 'member'
+    role == "member"
   end
 
   def active?
-    status == 'active'
+    status == "active"
   end
 end

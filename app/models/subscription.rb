@@ -6,19 +6,19 @@ class Subscription < ApplicationRecord
 
   validates :status, presence: true, inclusion: { in: STATUSES }
 
-  scope :active, -> { where(status: 'active') }
-  scope :trialing, -> { where(status: 'trialing') }
-  scope :past_due, -> { where(status: 'past_due') }
-  scope :canceled, -> { where(status: 'canceled') }
+  scope :active, -> { where(status: "active") }
+  scope :trialing, -> { where(status: "trialing") }
+  scope :past_due, -> { where(status: "past_due") }
+  scope :canceled, -> { where(status: "canceled") }
 
   # Check if subscription is active
   def active?
-    status == 'active'
+    status == "active"
   end
 
   # Check if subscription is on trial
   def trialing?
-    status == 'trialing'
+    status == "trialing"
   end
 
   # Check if subscription has ended
@@ -39,6 +39,6 @@ class Subscription < ApplicationRecord
 
   # Cancel subscription
   def cancel!
-    update(status: 'canceled')
+    update(status: "canceled")
   end
 end

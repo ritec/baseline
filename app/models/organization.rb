@@ -2,7 +2,7 @@ class Organization < ApplicationRecord
   has_many :organization_memberships, dependent: :destroy
   has_many :users, through: :organization_memberships
   has_many :subscriptions, dependent: :destroy
-  has_one :active_subscription, -> { where(status: 'active') }, class_name: 'Subscription'
+  has_one :active_subscription, -> { where(status: "active") }, class_name: "Subscription"
   has_many :api_tokens, dependent: :destroy
 
   validates :name, presence: true
@@ -12,12 +12,12 @@ class Organization < ApplicationRecord
 
   # Get all owners of this organization
   def owners
-    users.joins(:organization_memberships).where(organization_memberships: { role: 'owner', organization_id: id })
+    users.joins(:organization_memberships).where(organization_memberships: { role: "owner", organization_id: id })
   end
 
   # Get all admins of this organization
   def admins
-    users.joins(:organization_memberships).where(organization_memberships: { role: ['owner', 'admin'], organization_id: id })
+    users.joins(:organization_memberships).where(organization_memberships: { role: [ "owner", "admin" ], organization_id: id })
   end
 
   # Check if organization has an active subscription

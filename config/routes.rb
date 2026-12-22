@@ -19,11 +19,11 @@ Rails.application.routes.draw do
         patch :update_role
       end
     end
-    resources :settings, only: [:index, :update], controller: "organization_settings"
+    resources :settings, only: [ :index, :update ], controller: "organization_settings"
   end
 
   # Notifications
-  resources :notifications, only: [:index] do
+  resources :notifications, only: [ :index ] do
     member do
       post :mark_as_read
     end
@@ -35,22 +35,22 @@ Rails.application.routes.draw do
   # Admin area
   namespace :admin do
     root "dashboard#index"
-    resources :users, only: [:index, :show, :edit, :update] do
+    resources :users, only: [ :index, :show, :edit, :update ] do
       member do
         post :impersonate
         post :toggle_admin
       end
     end
     resources :feature_flags
-    resources :organizations, only: [:index, :show]
-    resources :audit_logs, only: [:index, :show]
+    resources :organizations, only: [ :index, :show ]
+    resources :audit_logs, only: [ :index, :show ]
   end
 
   # API routes
   namespace :api do
     namespace :v1 do
-      resources :organizations, only: [:index, :show]
-      resources :users, only: [:show, :update]
+      resources :organizations, only: [ :index, :show ]
+      resources :users, only: [ :show, :update ]
     end
   end
 
