@@ -10,28 +10,28 @@ puts "Creating pricing plans..."
 Plan.find_or_create_by!(name: "Free") do |plan|
   plan.price_cents = 0
   plan.interval = "month"
-  plan.features = ["1 Organization", "5 Team Members", "Basic Features"]
+  plan.features = [ "1 Organization", "5 Team Members", "Basic Features" ]
   plan.active = true
 end
 
 Plan.find_or_create_by!(name: "Starter") do |plan|
   plan.price_cents = 1900  # $19.00
   plan.interval = "month"
-  plan.features = ["3 Organizations", "20 Team Members", "All Features", "Email Support"]
+  plan.features = [ "3 Organizations", "20 Team Members", "All Features", "Email Support" ]
   plan.active = true
 end
 
 Plan.find_or_create_by!(name: "Pro") do |plan|
   plan.price_cents = 4900  # $49.00
   plan.interval = "month"
-  plan.features = ["Unlimited Organizations", "Unlimited Team Members", "All Features", "Priority Support", "API Access"]
+  plan.features = [ "Unlimited Organizations", "Unlimited Team Members", "All Features", "Priority Support", "API Access" ]
   plan.active = true
 end
 
 Plan.find_or_create_by!(name: "Enterprise") do |plan|
   plan.price_cents = 19900  # $199.00
   plan.interval = "month"
-  plan.features = ["Everything in Pro", "Custom Integrations", "Dedicated Support", "SLA", "Custom Contracts"]
+  plan.features = [ "Everything in Pro", "Custom Integrations", "Dedicated Support", "SLA", "Custom Contracts" ]
   plan.active = true
 end
 

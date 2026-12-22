@@ -1,19 +1,9 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
   organization: one
   plan: one
-  status: MyString
-  stripe_subscription_id: MyString
-  current_period_start: 2025-11-14 21:24:17
-  current_period_end: 2025-11-14 21:24:17
-  trial_ends_at: 2025-11-14 21:24:17
+  status: active
 
 two:
   organization: two
   plan: two
-  status: MyString
-  stripe_subscription_id: MyString
-  current_period_start: 2025-11-14 21:24:17
-  current_period_end: 2025-11-14 21:24:17
-  trial_ends_at: 2025-11-14 21:24:17
+  status: trialing

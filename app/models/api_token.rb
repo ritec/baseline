@@ -7,8 +7,8 @@ class ApiToken < ApplicationRecord
 
   before_validation :generate_token, on: :create
 
-  scope :active, -> { where('expires_at IS NULL OR expires_at > ?', Time.current) }
-  scope :expired, -> { where('expires_at <= ?', Time.current) }
+  scope :active, -> { where("expires_at IS NULL OR expires_at > ?", Time.current) }
+  scope :expired, -> { where("expires_at <= ?", Time.current) }
 
   # Check if token is expired
   def expired?

@@ -279,3 +279,22 @@ For issues and questions, please open an issue on the GitHub repository.
 ---
 
 Built with Rails 8 • Made for SaaS builders
+
+## Status (Dec 2026)
+
+Sign-in, the dashboard, notifications and the admin users and feature-flag pages work. Still to build: organization pages (the controller actions are empty), the member and settings screens, admin organizations and audit logs (routes exist but their controllers don't), sign-up, and the Stripe checkout flow.
+
+Production reads `SECRET_KEY_BASE`. The old `config/master.key` was committed to this public repository, so the encrypted credentials were removed and must not be reused.
+
+## Running it on an iPhone
+
+This is an installable web app (PWA). Once it's deployed on HTTPS:
+
+1. Open the site in Safari on the iPhone.
+2. Tap Share, then **Add to Home Screen**.
+3. It opens full screen from its own icon, like a native app.
+
+iOS 16.4 or later is supported. A native App Store build would wrap the same Rails app with
+Hotwire Native, which needs a Mac with Xcode and an Apple Developer account ($99/year)
+for TestFlight or the App Store. A free Apple ID can install it on your own phone from
+Xcode, but that build stops opening after 7 days.

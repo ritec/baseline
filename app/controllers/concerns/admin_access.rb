@@ -3,7 +3,7 @@ module AdminAccess
 
   included do
     before_action :require_admin
-    layout 'admin'
+    layout "admin"
   end
 
   private

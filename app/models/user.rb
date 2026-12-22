@@ -18,12 +18,12 @@ class User < ApplicationRecord
 
   # Check if user is admin of any organization
   def admin_of?(organization)
-    organization_memberships.find_by(organization: organization, role: 'admin').present?
+    organization_memberships.find_by(organization: organization, role: "admin").present?
   end
 
   # Check if user is owner of any organization
   def owner_of?(organization)
-    organization_memberships.find_by(organization: organization, role: 'owner').present?
+    organization_memberships.find_by(organization: organization, role: "owner").present?
   end
 
   # Get unread notifications count
